@@ -1,0 +1,45 @@
+{
+  "name": "@aily-project/aily-connector",
+  "version": "0.1.0",
+  "description": "Low-coupling SSH and serial connector for Aily Blockly Linux boards",
+  "license": "GPL-3.0-or-later",
+  "main": "dist/index.js",
+  "bin": {
+    "aily-connector": "dist/main.js"
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node scripts/clean.js",
+    "prepare": "npm run build",
+    "prepack": "npm run clean && npm run build && npm test",
+    "test": "node --test test/*.test.js test/reference/electron/test/*.test.js",
+    "check": "node --check src/main.js && node --check src/cli.js && node --check src/daemon.js && node --check src/session-manager.js"
+  },
+  "dependencies": {
+    "commander": "^14.0.0",
+    "serialport": "^13.0.0",
+    "ssh2": "^1.17.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aily-project/aily-connector.git"
+  },
+  "keywords": [
+    "aily",
+    "blockly",
+    "linux",
+    "ssh",
+    "serial"
+  ]
+}
