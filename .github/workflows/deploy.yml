@@ -91,7 +91,7 @@ jobs:
             done
           }
 
-          PACKAGE_TARBALL=$(find package -maxdepth 1 -type f -name '*.tgz' -print -quit)
+          PACKAGE_TARBALL=$(find ./package -maxdepth 1 -type f -name '*.tgz' -print -quit)
           if [ -z "$PACKAGE_TARBALL" ]; then
             echo "::error::Package tarball was not found"
             exit 1
@@ -198,7 +198,7 @@ jobs:
           echo "//$REGISTRY_2_NO_PROTO/:_authToken=$TOKEN_2" >> .npmrc
           trap 'rm -f .npmrc' EXIT
 
-          PACKAGE_TARBALL=$(find package -maxdepth 1 -type f -name '*.tgz' -print -quit)
+          PACKAGE_TARBALL=$(find ./package -maxdepth 1 -type f -name '*.tgz' -print -quit)
           if [ -z "$PACKAGE_TARBALL" ]; then
             echo "::error::Package tarball was not found"
             exit 1
