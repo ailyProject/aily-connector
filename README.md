@@ -28,6 +28,15 @@ npm run build
 node dist/main.js capabilities --json
 ```
 
+Create a minified distributable package:
+
+```sh
+npm run bundle
+node dist/bundle-min/index.js capabilities --json
+```
+
+The minified package is written to `dist/bundle-min`. Project code and the CLI parser are bundled. The production dependency tree for `serialport` and `ssh2` is copied into `dist/bundle-min/node_modules`, so the directory can run without a separate `npm install`. SerialPort prebuilds are limited to Windows x86/x64, macOS Intel/Apple Silicon, and Linux x64 (glibc/musl).
+
 Install the built package globally for local use:
 
 ```sh

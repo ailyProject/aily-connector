@@ -30,11 +30,30 @@ jobs:
       - name: Install dependencies
         run: npm ci --registry=https://registry.npmjs.org
 
-      - name: Build and pack package
+      - name: Test and build minified bundle
+        run: |
+          npm test
+          npm run bundle
+
+      - name: Pack minified bundle
         run: |
           mkdir -p package
-          npm pack --pack-destination package
-          cp package.json package/package.json
+          npm pack --pack-destination package ./dist/bundle-min
+          cp dist/bundle-min/package.json package/package.json
+
+          PACKAGE_TARBALL=$(find ./package -maxdepth 1 -type f -name '*.tgz' -print -quit)
+          if [ -z "$PACKAGE_TARBALL" ]; then
+            echo "::error::Package tarball was not created"
+            exit 1
+          fi
+
+          PACKAGE_CONTENTS=$(mktemp)
+          trap 'rm -f "$PACKAGE_CONTENTS"' EXIT
+          tar -tzf "$PACKAGE_TARBALL" > "$PACKAGE_CONTENTS"
+          grep -q '^package/aily-connector.js$' "$PACKAGE_CONTENTS"
+          grep -q '^package/node_modules/@serialport/bindings-cpp/prebuilds/win32-x64/.*\.node$' "$PACKAGE_CONTENTS"
+          grep -q '^package/node_modules/@serialport/bindings-cpp/prebuilds/darwin-x64+arm64/.*\.node$' "$PACKAGE_CONTENTS"
+          grep -q '^package/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64/.*\.node$' "$PACKAGE_CONTENTS"
 
       - name: Upload package
         uses: actions/upload-artifact@v4

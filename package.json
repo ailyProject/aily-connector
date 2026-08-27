@@ -17,11 +17,12 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "bundle": "npm run clean && npm run build && node bundle.js --minify",
     "clean": "node scripts/clean.js",
     "prepare": "npm run build",
     "prepack": "npm run clean && npm run build && npm test",
     "test": "node --test test/*.test.js test/reference/electron/test/*.test.js",
-    "check": "node --check src/main.js && node --check src/cli.js && node --check src/daemon.js && node --check src/session-manager.js"
+    "check": "node --check bundle.js && node --check src/main.js && node --check src/cli.js && node --check src/daemon.js && node --check src/session-manager.js"
   },
   "dependencies": {
     "commander": "^14.0.0",
@@ -29,6 +30,7 @@
     "ssh2": "^1.17.0"
   },
   "devDependencies": {
+    "esbuild": "^0.25.12",
     "typescript": "^5.7.2"
   },
   "repository": {
